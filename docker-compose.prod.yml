@@ -1,0 +1,13 @@
+services:
+  gateway:
+    image: ghcr.io/wellrcosta/bucket-gateway:main
+    restart: unless-stopped
+    environment:
+      REDIS_ADDR: ${REDIS_ADDR:?set REDIS_ADDR to your Redis host:port}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      REDIS_DB: ${REDIS_DB:-0}
+      BLIP_DEFAULT_ORG: ${BLIP_DEFAULT_ORG:-}
+      RATE_LIMIT_RPS: ${RATE_LIMIT_RPS:-20}
+      RATE_LIMIT_BURST: ${RATE_LIMIT_BURST:-40}
+    ports:
+      - "8080:8080"
